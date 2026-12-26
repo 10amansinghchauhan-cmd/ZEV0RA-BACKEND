@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "ZEVORA API",
+    "description": "ZEVORA premium custom fashion platform — backend API collection. Set {{baseUrl}} and {{token}} variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "productId", "value": "" },
+    { "key": "orderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        { "name": "Health check", "request": { "method": "GET", "url": { "raw": "http://localhost:5000/health" } } }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "Register customer", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@zevora.in\",\n  \"phone\": \"9876543210\",\n  \"password\": \"secret123\"\n}" }, "url": { "raw": "{{baseUrl}}/auth/register" } } },
+        { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"test@zevora.in\",\n  \"password\": \"secret123\"\n}" }, "url": { "raw": "{{baseUrl}}/auth/login" } } },
+        { "name": "Me", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/auth/me" } } },
+        { "name": "Forgot password", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"test@zevora.in\"\n}" }, "url": { "raw": "{{baseUrl}}/auth/forgot-password" } } }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        { "name": "List products", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/products?sort=newest&page=1&limit=20" } } },
+        { "name": "Featured", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/products/featured" } } },
+        { "name": "Get by slug", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/products/void-oversized-tee" } } },
+        { "name": "Create product (staff)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"VOID OVERSIZED TEE\",\n  \"category\": \"<categoryId>\",\n  \"price\": 1299,\n  \"stockQuantity\": 50,\n  \"sizes\": [\"S\",\"M\",\"L\",\"XL\",\"XXL\"],\n  \"colors\": [\"#090909\",\"#F5F4F0\"]\n}" }, "url": { "raw": "{{baseUrl}}/products" } } }
+      ]
+    },
+    {
+      "name": "Cart & Orders",
+      "item": [
+        { "name": "Add to cart", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"size\": \"M\",\n  \"quantity\": 1\n}" }, "url": { "raw": "{{baseUrl}}/cart/items" } } },
+        { "name": "Get cart", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/cart" } } },
+        { "name": "Create order", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\n  \"address\": { \"name\": \"Test User\", \"phone\": \"9876543210\", \"line1\": \"221 MG Road\", \"city\": \"Bengaluru\", \"pinCode\": \"560001\" },\n  \"paymentMethod\": \"cod\"\n}" }, "url": { "raw": "{{baseUrl}}/orders" } } },
+        { "name": "My orders", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/orders/my-orders" } } },
+        { "name": "Track order (public)", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/orders/track/ZV-12345" } } }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        { "name": "Create Razorpay order", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\n  \"orderId\": \"{{orderId}}\"\n}" }, "url": { "raw": "{{baseUrl}}/payments/create-order" } } },
+        { "name": "Verify payment", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\n  \"razorpayOrderId\": \"order_xxx\",\n  \"razorpayPaymentId\": \"pay_xxx\",\n  \"razorpaySignature\": \"sig_xxx\"\n}" }, "url": { "raw": "{{baseUrl}}/payments/verify" } } }
+      ]
+    },
+    {
+      "name": "Designs",
+      "item": [
+        { "name": "Save design", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"My Tee\",\n  \"baseProductId\": \"{{productId}}\",\n  \"editorConfig\": { \"front\": [{ \"kind\": \"text\", \"content\": \"ZEVORA\", \"x\": 50, \"y\": 40 }], \"back\": [] },\n  \"frontPreview\": \"https://example.com/front.png\"\n}" }, "url": { "raw": "{{baseUrl}}/designs" } } },
+        { "name": "Community feed", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/designs/community" } } }
+      ]
+    },
+    {
+      "name": "AI Studio",
+      "item": [
+        { "name": "Credits", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/ai/credits" } } },
+        { "name": "Generate artwork", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Bold chrome typography, monochrome streetwear graphic\",\n  \"style\": \"Streetwear\"\n}" }, "url": { "raw": "{{baseUrl}}/ai/generate" } } }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        { "name": "Create staff (super admin)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Design Staff\",\n  \"email\": \"designer@zevora.in\",\n  \"password\": \"password123\",\n  \"roleId\": \"<roleId>\",\n  \"departmentId\": \"<deptId>\"\n}" }, "url": { "raw": "{{baseUrl}}/admin/staff" } } },
+        { "name": "Analytics overview", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/analytics/overview" } } }
+      ]
+    }
+  ]
+}
